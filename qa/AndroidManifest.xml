@@ -1,0 +1,1 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.example.localecheck"><uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35"/><queries><package android:name="nie.translator.rtranslator"/></queries><application><activity android:name=".Probe" android:exported="true"/></application></manifest>
