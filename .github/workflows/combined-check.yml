@@ -24,8 +24,8 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
       - name: Install Android tools
-        run: sdkmanager "platforms;android-36" "build-tools;35.0.0" "cmake;3.22.1" "ndk;28.0.12674087"
+        run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --channel=3 "platforms;android-36" "build-tools;35.0.0" "cmake;3.22.1" "ndk;28.0.12674087"
       - name: Build and test
         run: bash gradlew --no-daemon --max-workers=2 testDebugUnitTest assembleDebug
