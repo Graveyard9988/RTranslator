@@ -62,17 +62,34 @@ final class Capture {
         Object owner = objects[0], recorder = objects[1];
         try {
             AudioRecord mic = (AudioRecord)field(rec,"mAudioRecord").get(recorder);
-            rec.getMethod("setManualMode",boolean.class).invoke(recorder,true);
-            rec.getMethod("startRecording").invoke(recorder);
-            for (int j=0; j<80 && !(boolean)rec.getMethod("isRecording").invoke(recorder); j++)
-                Thread.sleep(25);
-            check(mic.getRecordingState()==AudioRecord.RECORDSTATE_RECORDING,"mic did not start");
-            check((boolean)rec.getMethod("isRecording").invoke(recorder),"missing utterance");
-            rec.getMethod("stopRecording").invoke(recorder);
-            for (int j=0; j<80 && field(rec,"mThread").get(recorder)!=null; j++) Thread.sleep(25);
-            int delivered = callback.getField("delivered").getInt(counter);
-            Log.i("VoiceCheck","Baseline manual stop delivered callbacks="+delivered);
-            check(delivered==1,"baseline should submit unfinished speech");
+            Method pause = method(service,"pauseForExternalApp");
+            Method resume = method(service,"resumeForUserInput");
+            String[] flags = {"manualRecognizingFirstLanguage","manualRecognizingSecondLanguage","manualRecognizingAutoLanguage"};
+            for (int n = -1; n < flags.length; n++) {
+                boolean manual = n >= 0;
+                resume.invoke(owner);
+                field(base,"isMicAutomatic").setBoolean(owner,!manual);
+                rec.getMethod("setManualMode",boolean.class).invoke(recorder,manual);
+                if (manual) field(base,flags[n]).setBoolean(owner,true);
+                rec.getMethod("start").invoke(recorder);
+                for (int j=0; j<80 && manual && !(boolean)rec.getMethod("isRecording").invoke(recorder); j++)
+                    Thread.sleep(25);
+                Thread.sleep(150);
+                check(mic.getRecordingState()==AudioRecord.RECORDSTATE_RECORDING,"mic did not start");
+                if (manual) check((boolean)rec.getMethod("isRecording").invoke(recorder),"missing utterance");
+                pause.invoke(owner);
+                pause.invoke(owner);
+                service.getMethod("startVoiceRecorder").invoke(owner);
+                for (int j=0; j<80 && field(rec,"mThread").get(recorder)!=null; j++) Thread.sleep(25);
+                check(field(rec,"mThread").get(recorder)==null,"thread still running");
+                check(mic.getRecordingState()==AudioRecord.RECORDSTATE_STOPPED,"mic restarted");
+                check(field(base,"isMicMute").getBoolean(owner),"not muted");
+                for(String f : flags) check(!field(base,f).getBoolean(owner),"stale mode");
+                check(callback.getField("delivered").getInt(counter)==0,"delivered unfinished audio");
+                resume.invoke(owner);
+                check(!field(service,"externalPause").getBoolean(owner) && !field(base,"isMicMute").getBoolean(owner),"resume");
+                Log.i("VoiceCheck","recording stopped without delivery: "+(manual?flags[n]:"automatic"));
+            }
         } finally {
             rec.getMethod("destroy").invoke(recorder);
         }
