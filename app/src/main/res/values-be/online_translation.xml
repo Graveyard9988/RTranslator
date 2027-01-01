@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">Анлайн-пераклад</string>
+    <string name="remote_model">Мадэль</string>
+    <string name="remote_key">Ключ API</string>
+    <string name="remote_notice">Са згоды ўсіх тэксты і ўваходныя паведамленні адпраўляюцца на сервер ніжэй без аўдыя. Магчымая плата. Націсніце яшчэ раз для адключэння. Пры выхадзе ключ выдаляецца.</string>
+    <string name="remote_invalid">Праверце адрас HTTPS, мадэль і ключ.</string>
+    <string name="remote_fallback">Збой анлайн-перакладу. Уключаны аўтаномны рэжым.</string>
+</resources>

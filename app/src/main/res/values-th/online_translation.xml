@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">แปลออนไลน์</string>
+    <string name="remote_model">โมเดล</string>
+    <string name="remote_key">คีย์ API</string>
+    <string name="remote_notice">เมื่อทุกคนยินยอม ระบบจะส่งข้อความรวมถึงข้อความที่ได้รับไปยังเซิร์ฟเวอร์ด้านล่างโดยไม่ส่งเสียง อาจมีค่าใช้จ่าย แตะอีกครั้งเพื่อปิด คีย์จะถูกลบเมื่อออกจากหน้านี้</string>
+    <string name="remote_invalid">ตรวจสอบที่อยู่ HTTPS โมเดล และคีย์</string>
+    <string name="remote_fallback">แปลออนไลน์ไม่สำเร็จ เปลี่ยนเป็นโหมดออฟไลน์แล้ว</string>
+</resources>

@@ -16,6 +16,7 @@
 
 package nie.translator.rtranslator.voice_translation._conversation_mode._conversation;
 
+import nie.translator.rtranslator.voice_translation.online.OnlineTranslation;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -69,6 +70,7 @@ public class ConversationFragment extends PairingToolbarFragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setHasOptionsMenu(true);
         communicatorCallback = new VoiceTranslationActivity.Callback() {
             @Override
             public void onSearchStarted() {
@@ -236,5 +238,17 @@ public class ConversationFragment extends PairingToolbarFragment {
     @Override
     protected void startSearch() {
         ((PeersInfoFragment) pagerAdapter.getFragment(1)).startSearch();
+    }
+
+    @Override
+    public void onCreateOptionsMenu(android.view.Menu menu, android.view.MenuInflater inflater) {
+        super.onCreateOptionsMenu(menu, inflater);
+        OnlineTranslation.CONVERSATION.menu(this, menu);
+    }
+
+    @Override
+    public void onStop() {
+        OnlineTranslation.CONVERSATION.stop(this);
+        super.onStop();
     }
 }

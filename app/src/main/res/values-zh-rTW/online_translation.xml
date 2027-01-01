@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">線上翻譯</string>
+    <string name="remote_model">模型</string>
+    <string name="remote_key">API 金鑰</string>
+    <string name="remote_notice">經所有人同意後，文字和收到的訊息會傳送到下方伺服器，不傳送音訊。可能產生費用。再次輕觸即可關閉，離開頁面時清除金鑰。</string>
+    <string name="remote_invalid">請檢查 HTTPS 位址、模型和金鑰。</string>
+    <string name="remote_fallback">線上翻譯失敗，已切換到離線模式。</string>
+</resources>

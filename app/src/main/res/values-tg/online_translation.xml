@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">Тарҷумаи онлайн</string>
+    <string name="remote_model">Модел</string>
+    <string name="remote_key">Калиди API</string>
+    <string name="remote_notice">Бо розигии ҳама матнҳо ва паёмҳои воридотӣ бе садо ба сервери зер фиристода мешаванд. Хароҷот имкон дорад. Барои хомӯш кардан дубора пахш кунед. Ҳангоми баромадан калид пок мешавад.</string>
+    <string name="remote_invalid">Нишонии HTTPS, модел ва калидро санҷед.</string>
+    <string name="remote_fallback">Тарҷумаи онлайн иҷро нашуд. Ҳолати офлайн фаъол шуд.</string>
+</resources>

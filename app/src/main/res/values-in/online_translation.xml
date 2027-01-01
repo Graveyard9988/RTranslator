@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">Terjemahan daring</string>
+    <string name="remote_model">Model</string>
+    <string name="remote_key">Kunci API</string>
+    <string name="remote_notice">Dengan persetujuan semua pihak, teks dan pesan masuk dikirim ke server berikut tanpa audio. Biaya mungkin berlaku. Ketuk lagi untuk menonaktifkan. Kunci dihapus saat keluar.</string>
+    <string name="remote_invalid">Periksa alamat HTTPS, model, dan kunci.</string>
+    <string name="remote_fallback">Terjemahan daring gagal. Mode luring aktif.</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">অনলাইন অনুবাদ</string>
+    <string name="remote_model">মডেল</string>
+    <string name="remote_key">API কী</string>
+    <string name="remote_notice">সবার সম্মতিতে প্রাপ্ত বার্তাসহ সব লেখা নিচের সার্ভারে পাঠানো হবে। অডিও যাবে না। খরচ হতে পারে। বন্ধ করতে আবার চাপুন। বের হলে কী মুছে যাবে।</string>
+    <string name="remote_invalid">HTTPS ঠিকানা, মডেল ও কী পরীক্ষা করুন।</string>
+    <string name="remote_fallback">অনলাইন অনুবাদ ব্যর্থ। অফলাইন মোড চালু হয়েছে।</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">Διαδικτυακή μετάφραση</string>
+    <string name="remote_model">Μοντέλο</string>
+    <string name="remote_key">Κλειδί API</string>
+    <string name="remote_notice">Με τη συναίνεση όλων, τα κείμενα και τα εισερχόμενα μηνύματα αποστέλλονται στον παρακάτω διακομιστή χωρίς ήχο. Πιθανές χρεώσεις. Πατήστε ξανά για απενεργοποίηση. Το κλειδί διαγράφεται κατά την έξοδο.</string>
+    <string name="remote_invalid">Ελέγξτε τη διεύθυνση HTTPS, το μοντέλο και το κλειδί.</string>
+    <string name="remote_fallback">Η μετάφραση απέτυχε. Ενεργοποιήθηκε η λειτουργία εκτός σύνδεσης.</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">الترجمة عبر الإنترنت</string>
+    <string name="remote_model">النموذج</string>
+    <string name="remote_key">مفتاح API</string>
+    <string name="remote_notice">بموافقة الجميع تُرسل النصوص والرسائل الواردة إلى الخادم أدناه دون الصوت. قد تُفرض رسوم. اضغط مجددًا للإيقاف. يُمسح المفتاح عند المغادرة.</string>
+    <string name="remote_invalid">تحقق من عنوان HTTPS والنموذج والمفتاح.</string>
+    <string name="remote_fallback">تعذرت الترجمة عبر الإنترنت. تم التبديل إلى الترجمة دون اتصال.</string>
+</resources>

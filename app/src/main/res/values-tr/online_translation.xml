@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">Çevrimiçi çeviri</string>
+    <string name="remote_model">Model</string>
+    <string name="remote_key">API anahtarı</string>
+    <string name="remote_notice">Herkesin onayıyla metinler ve gelen mesajlar aşağıdaki sunucuya ses olmadan gönderilir. Ücret alınabilir. Kapatmak için tekrar dokunun. Çıkınca anahtar silinir.</string>
+    <string name="remote_invalid">HTTPS adresini, modeli ve anahtarı kontrol edin.</string>
+    <string name="remote_fallback">Çevrimiçi çeviri başarısız. Çevrimdışı moda geçildi.</string>
+</resources>

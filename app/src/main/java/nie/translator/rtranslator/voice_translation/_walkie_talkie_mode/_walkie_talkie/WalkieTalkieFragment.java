@@ -16,6 +16,7 @@
 
 package nie.translator.rtranslator.voice_translation._walkie_talkie_mode._walkie_talkie;
 
+import nie.translator.rtranslator.voice_translation.online.OnlineTranslation;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Bundle;
@@ -101,6 +102,7 @@ public class WalkieTalkieFragment extends VoiceTranslationFragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setHasOptionsMenu(true);
         walkieTalkieServiceCommunicator = new WalkieTalkieService.WalkieTalkieServiceCommunicator(0);
         walkieTalkieServiceCallback = new WalkieTalkieServiceCallback();
     }
@@ -692,6 +694,7 @@ public class WalkieTalkieFragment extends VoiceTranslationFragment {
 
     @Override
     public void onStop() {
+        OnlineTranslation.WALKIE.stop(this);
         super.onStop();
         mHandler.removeCallbacksAndMessages(null);
         firstLanguageSelector.setOnClickListener(null);
@@ -971,5 +974,11 @@ public class WalkieTalkieFragment extends VoiceTranslationFragment {
                 }
             }
         }
+    }
+
+    @Override
+    public void onCreateOptionsMenu(android.view.Menu menu, android.view.MenuInflater inflater) {
+        super.onCreateOptionsMenu(menu, inflater);
+        OnlineTranslation.WALKIE.menu(this, menu);
     }
 }

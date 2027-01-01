@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">အွန်လိုင်းဘာသာပြန်ခြင်း</string>
+    <string name="remote_model">မော်ဒယ်</string>
+    <string name="remote_key">API သော့</string>
+    <string name="remote_notice">အားလုံးသဘောတူပါက လက်ခံရရှိသောစာများအပါအဝင် စာသားများကို အောက်ပါဆာဗာသို့ ပို့မည်။ အသံမပို့ပါ။ ကုန်ကျစရိတ်ရှိနိုင်သည်။ ပိတ်ရန် ထပ်နှိပ်ပါ။ ထွက်လျှင် သော့ကိုဖျက်မည်။</string>
+    <string name="remote_invalid">HTTPS လိပ်စာ၊ မော်ဒယ်နှင့် သော့ကို စစ်ဆေးပါ။</string>
+    <string name="remote_fallback">အွန်လိုင်းဘာသာပြန်၍ မရပါ။ အော့ဖ်လိုင်းသို့ ပြောင်းထားသည်။</string>
+</resources>

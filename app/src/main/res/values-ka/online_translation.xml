@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">ონლაინ თარგმანი</string>
+    <string name="remote_model">მოდელი</string>
+    <string name="remote_key">API გასაღები</string>
+    <string name="remote_notice">ყველას თანხმობით ტექსტები და მიღებული შეტყობინებები ქვემოთ მითითებულ სერვერზე ხმის გარეშე იგზავნება. შესაძლოა დაგეკისროთ საფასური. გამოსართავად კვლავ შეეხეთ. გასვლისას გასაღები იშლება.</string>
+    <string name="remote_invalid">შეამოწმეთ HTTPS მისამართი, მოდელი და გასაღები.</string>
+    <string name="remote_fallback">ონლაინ თარგმანი ვერ მოხერხდა. ჩაირთო ოფლაინ რეჟიმი.</string>
+</resources>

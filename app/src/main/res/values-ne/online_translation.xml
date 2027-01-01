@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">अनलाइन अनुवाद</string>
+    <string name="remote_model">मोडेल</string>
+    <string name="remote_key">API साँचो</string>
+    <string name="remote_notice">सबैको सहमतिमा प्राप्त सन्देशसहित सबै पाठ तलको सर्भरमा पठाइन्छ। आवाज पठाइँदैन। शुल्क लाग्न सक्छ। बन्द गर्न फेरि थिच्नुहोस्। बाहिरिँदा साँचो मेटिन्छ।</string>
+    <string name="remote_invalid">HTTPS ठेगाना, मोडेल र साँचो जाँच्नुहोस्।</string>
+    <string name="remote_fallback">अनलाइन अनुवाद असफल भयो। अफलाइन मोड सक्रिय छ।</string>
+</resources>

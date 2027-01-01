@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">Översättning online</string>
+    <string name="remote_model">Modell</string>
+    <string name="remote_key">API-nyckel</string>
+    <string name="remote_notice">Med allas samtycke skickas texter och inkommande meddelanden utan ljud till servern nedan. Avgifter kan tillkomma. Tryck igen för att stänga av. Nyckeln raderas när du lämnar sidan.</string>
+    <string name="remote_invalid">Kontrollera HTTPS-adress, modell och nyckel.</string>
+    <string name="remote_fallback">Onlineöversättningen misslyckades. Offlineläge aktiverat.</string>
+</resources>

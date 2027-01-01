@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">Onlaýn terjime</string>
+    <string name="remote_model">Model</string>
+    <string name="remote_key">API açary</string>
+    <string name="remote_notice">Hemmeleriň razylygy bilen tekstler we gelen habarlar aşakdaky serwere sessiz iberilýär. Töleg bolup biler. Öçürmek üçin gaýtadan basyň. Çykylanda açar pozulýar.</string>
+    <string name="remote_invalid">HTTPS salgysyny, modeli we açary barlaň.</string>
+    <string name="remote_fallback">Onlaýn terjime başa barmady. Oflayn tertip açyldy.</string>
+</resources>

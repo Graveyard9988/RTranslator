@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">Online vertaling</string>
+    <string name="remote_model">Model</string>
+    <string name="remote_key">API-sleutel</string>
+    <string name="remote_notice">Met toestemming van iedereen gaan teksten en ontvangen berichten zonder audio naar de onderstaande server. Er kunnen kosten zijn. Tik opnieuw om uit te schakelen. De sleutel wordt bij het verlaten gewist.</string>
+    <string name="remote_invalid">Controleer het HTTPS-adres, het model en de sleutel.</string>
+    <string name="remote_fallback">Online vertalen mislukt. Offlinemodus ingeschakeld.</string>
+</resources>

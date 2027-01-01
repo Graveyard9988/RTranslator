@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">Terjemahan dalam talian</string>
+    <string name="remote_model">Model</string>
+    <string name="remote_key">Kunci API</string>
+    <string name="remote_notice">Dengan persetujuan semua pihak, teks dan mesej masuk dihantar ke pelayan di bawah tanpa audio. Caj mungkin dikenakan. Ketik lagi untuk mematikan. Kunci dipadam apabila keluar.</string>
+    <string name="remote_invalid">Semak alamat HTTPS, model dan kunci.</string>
+    <string name="remote_fallback">Terjemahan gagal. Mod luar talian aktif.</string>
+</resources>

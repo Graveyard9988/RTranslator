@@ -16,6 +16,7 @@
 
 package nie.translator.rtranslator.voice_translation._conversation_mode._conversation;
 
+import nie.translator.rtranslator.voice_translation.online.OnlineTranslation;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -172,7 +173,8 @@ public class ConversationService extends VoiceTranslationService {
                 String languageCode = completeText.substring(completeText.length() - (languageCodeSize + 1), completeText.length() - 1);
                 ConversationMessage conversationMessage = new ConversationMessage(message.getSender(), new NeuralNetworkApiText(text, CustomLocale.getInstance(ConversationService.this, languageCode)));
                 if(translator != null && global.isTranslatorInitialized()) {
-                    translator.translateMessageQueued(conversationMessage, language, TRANSLATOR_BEAM_SIZE, new Translator.TranslateListener() {
+                    Translator local = translator;
+                    Translator.TranslateListener listener = new Translator.TranslateListener() {
                         @Override
                         public void onTranslatedText(String textToTranslate, String translatedText, @Nullable String[] synonyms, long resultID, boolean isFinal, ResultType resultType, CustomLocale inputLanguage, CustomLocale outputLanguage) {
                             global.getTTSLanguages(true, true, new Global.GetLocalesListListener() {
@@ -209,7 +211,11 @@ public class ConversationService extends VoiceTranslationService {
                                 addOrUpdateMessage(guiMessage);
                             }
                         }
-                    });
+                    };
+                    OnlineTranslation.CONVERSATION.translate(local, text,
+                            conversationMessage.getPayload().getLanguage(), language, listener,
+                            () -> local.translateMessageQueued(conversationMessage, language,
+                                    TRANSLATOR_BEAM_SIZE, listener));
                 }
             }
 

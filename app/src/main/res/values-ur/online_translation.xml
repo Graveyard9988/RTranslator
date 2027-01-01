@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">آن لائن ترجمہ</string>
+    <string name="remote_model">ماڈل</string>
+    <string name="remote_key">API کلید</string>
+    <string name="remote_notice">سب کی رضامندی سے موصولہ پیغامات سمیت متن نیچے دیے گئے سرور کو بھیجا جائے گا۔ آواز نہیں بھیجی جائے گی۔ فیس لگ سکتی ہے۔ بند کرنے کے لیے دوبارہ دبائیں۔ باہر نکلنے پر کلید حذف ہو جائے گی۔</string>
+    <string name="remote_invalid">HTTPS پتہ، ماڈل اور کلید چیک کریں۔</string>
+    <string name="remote_fallback">آن لائن ترجمہ ناکام ہوا۔ آف لائن موڈ فعال ہے۔</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">Traducción en línea</string>
+    <string name="remote_model">Modelo</string>
+    <string name="remote_key">Clave de API</string>
+    <string name="remote_notice">Con el consentimiento de todos, se enviarán los textos y mensajes recibidos al servidor indicado, sin audio. Puede haber cargos. Toca de nuevo para desactivar. La clave se borra al salir.</string>
+    <string name="remote_invalid">Revisa la dirección HTTPS, el modelo y la clave.</string>
+    <string name="remote_fallback">Falló la traducción en línea. Se activó el modo sin conexión.</string>
+</resources>

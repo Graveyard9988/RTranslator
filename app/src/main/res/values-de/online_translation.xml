@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">Online-Übersetzung</string>
+    <string name="remote_model">Modell</string>
+    <string name="remote_key">API-Schlüssel</string>
+    <string name="remote_notice">Mit Zustimmung aller werden Texte und empfangene Nachrichten ohne Ton an den folgenden Server gesendet. Kosten möglich. Zum Ausschalten erneut tippen. Beim Verlassen wird der Schlüssel gelöscht.</string>
+    <string name="remote_invalid">HTTPS-Adresse, Modell und Schlüssel prüfen.</string>
+    <string name="remote_fallback">Online-Übersetzung fehlgeschlagen. Offline-Modus aktiv.</string>
+</resources>

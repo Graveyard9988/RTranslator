@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">ऑनलाइन अनुवाद</string>
+    <string name="remote_model">मॉडल</string>
+    <string name="remote_key">API कुंजी</string>
+    <string name="remote_notice">सबकी सहमति से प्राप्त संदेशों सहित सभी टेक्स्ट नीचे दिए सर्वर को भेजे जाएँगे। ऑडियो नहीं भेजा जाएगा। शुल्क लग सकता है। बंद करने के लिए फिर टैप करें। बाहर निकलने पर कुंजी हट जाएगी।</string>
+    <string name="remote_invalid">HTTPS पता, मॉडल और कुंजी जाँचें।</string>
+    <string name="remote_fallback">ऑनलाइन अनुवाद विफल। ऑफलाइन मोड चालू है।</string>
+</resources>

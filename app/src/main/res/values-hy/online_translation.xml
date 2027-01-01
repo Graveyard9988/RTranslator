@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">Առցանց թարգմանություն</string>
+    <string name="remote_model">Մոդել</string>
+    <string name="remote_key">API բանալի</string>
+    <string name="remote_notice">Բոլորի համաձայնությամբ տեքստերն ու ստացված հաղորդագրություններն ուղարկվում են ստորև նշված սերվերին՝ առանց ձայնի։ Հնարավոր է վճար։ Անջատելու համար կրկին հպեք։ Դուրս գալիս բանալին ջնջվում է։</string>
+    <string name="remote_invalid">Ստուգեք HTTPS հասցեն, մոդելը և բանալին։</string>
+    <string name="remote_fallback">Առցանց թարգմանությունը ձախողվեց։ Միացված է անցանց ռեժիմը։</string>
+</resources>

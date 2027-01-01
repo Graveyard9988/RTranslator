@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">オンライン翻訳</string>
+    <string name="remote_model">モデル</string>
+    <string name="remote_key">API キー</string>
+    <string name="remote_notice">全員の同意のもと、受信メッセージを含むテキストを下記のサーバーに送信します。音声は送信しません。料金が発生する場合があります。再タップで無効になり、画面を離れるとキーが消去されます。</string>
+    <string name="remote_invalid">HTTPS アドレス、モデル、キーを確認してください。</string>
+    <string name="remote_fallback">オンライン翻訳に失敗したため、オフラインに切り替えました。</string>
+</resources>

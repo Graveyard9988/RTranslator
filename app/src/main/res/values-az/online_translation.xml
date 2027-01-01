@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">Onlayn tərcümə</string>
+    <string name="remote_model">Model</string>
+    <string name="remote_key">API açarı</string>
+    <string name="remote_notice">Hamının razılığı ilə mətnlər və gələn mesajlar aşağıdakı serverə göndərilir. Səs göndərilmir. Ödəniş ola bilər. Söndürmək üçün yenidən toxunun. Çıxanda açar silinir.</string>
+    <string name="remote_invalid">HTTPS ünvanını, modeli və açarı yoxlayın.</string>
+    <string name="remote_fallback">Onlayn tərcümə alınmadı. Oflayn rejim aktivdir.</string>
+</resources>

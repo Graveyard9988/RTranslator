@@ -1,0 +1,9 @@
+<resources>
+    <item type="id" name="online_translation" />
+    <string name="remote_translation">Online translation</string>
+    <string name="remote_model">Model</string>
+    <string name="remote_key">API key</string>
+    <string name="remote_notice">With everyone\'s consent, send each text, including incoming messages, to the server below. No audio. Charges may apply. Tap again to disable. Leaving clears the key.</string>
+    <string name="remote_invalid">Check the HTTPS endpoint, model and key.</string>
+    <string name="remote_fallback">Online translation failed. Switched to offline.</string>
+</resources>

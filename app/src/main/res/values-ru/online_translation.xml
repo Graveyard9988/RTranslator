@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">Онлайн-перевод</string>
+    <string name="remote_model">Модель</string>
+    <string name="remote_key">Ключ API</string>
+    <string name="remote_notice">С согласия всех участников тексты и входящие сообщения отправляются на указанный сервер без аудио. Возможна плата. Нажмите снова для отключения. При выходе ключ удаляется.</string>
+    <string name="remote_invalid">Проверьте адрес HTTPS, модель и ключ.</string>
+    <string name="remote_fallback">Ошибка онлайн-перевода. Включён автономный режим.</string>
+</resources>

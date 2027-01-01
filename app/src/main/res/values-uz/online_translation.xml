@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">Onlayn tarjima</string>
+    <string name="remote_model">Model</string>
+    <string name="remote_key">API kaliti</string>
+    <string name="remote_notice">Barcha rozi bo‘lsa, matnlar va kiruvchi xabarlar quyidagi serverga ovozsiz yuboriladi. To‘lov olinishi mumkin. O‘chirish uchun yana bosing. Chiqishda kalit o‘chiriladi.</string>
+    <string name="remote_invalid">HTTPS manzili, model va kalitni tekshiring.</string>
+    <string name="remote_fallback">Onlayn tarjima amalga oshmadi. Oflayn rejim yoqildi.</string>
+</resources>

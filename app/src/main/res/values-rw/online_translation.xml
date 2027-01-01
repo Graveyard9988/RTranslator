@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">Ubuhinduzi bwo kuri interineti</string>
+    <string name="remote_model">Moderi</string>
+    <string name="remote_key">Urufunguzo rwa API</string>
+    <string name="remote_notice">Bose babyemeye, inyandiko n’ubutumwa bwakiriwe byoherezwa kuri seriveri ikurikira nta majwi. Bishobora kwishyuzwa. Ongera ukande kugira ngo ubihagarike. Iyo usohotse urufunguzo rurahanagurwa.</string>
+    <string name="remote_invalid">Reba aderesi ya HTTPS, moderi n’urufunguzo.</string>
+    <string name="remote_fallback">Ubuhinduzi bwo kuri interineti bwanze. Ubu nta interineti ikoreshwa.</string>
+</resources>

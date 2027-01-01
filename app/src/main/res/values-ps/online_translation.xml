@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">انلاین ژباړه</string>
+    <string name="remote_model">ماډل</string>
+    <string name="remote_key">د API کیلي</string>
+    <string name="remote_notice">د ټولو په رضا، متنونه او ترلاسه شوي پیغامونه لاندې سرور ته له غږ پرته لېږل کېږي. لګښت لرلای شي. د بندولو لپاره بیا کېکاږئ. د وتلو پر مهال کیلي پاکېږي.</string>
+    <string name="remote_invalid">د HTTPS پته، ماډل او کیلي وګورئ.</string>
+    <string name="remote_fallback">انلاین ژباړه ناکامه شوه. افلاین حالت فعال شو.</string>
+</resources>

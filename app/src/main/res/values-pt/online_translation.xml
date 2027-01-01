@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">Tradução online</string>
+    <string name="remote_model">Modelo</string>
+    <string name="remote_key">Chave de API</string>
+    <string name="remote_notice">Com o consentimento de todos, os textos e as mensagens recebidas são enviados ao servidor abaixo sem áudio. Pode haver custos. Toque novamente para desativar. A chave é apagada ao sair.</string>
+    <string name="remote_invalid">Verifique o endereço HTTPS, o modelo e a chave.</string>
+    <string name="remote_fallback">A tradução online falhou. Modo offline ativado.</string>
+</resources>

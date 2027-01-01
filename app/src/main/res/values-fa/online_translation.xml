@@ -1,0 +1,8 @@
+<resources>
+    <string name="remote_translation">ترجمهٔ آنلاین</string>
+    <string name="remote_model">مدل</string>
+    <string name="remote_key">کلید API</string>
+    <string name="remote_notice">با رضایت همه، متن‌ها از جمله پیام‌های دریافتی به سرور زیر فرستاده می‌شوند. صدا ارسال نمی‌شود. ممکن است هزینه داشته باشد. برای خاموش کردن دوباره بزنید. با خروج از صفحه کلید پاک می‌شود.</string>
+    <string name="remote_invalid">نشانی HTTPS، مدل و کلید را بررسی کنید.</string>
+    <string name="remote_fallback">ترجمهٔ آنلاین ناموفق بود. ترجمهٔ آفلاین فعال شد.</string>
+</resources>

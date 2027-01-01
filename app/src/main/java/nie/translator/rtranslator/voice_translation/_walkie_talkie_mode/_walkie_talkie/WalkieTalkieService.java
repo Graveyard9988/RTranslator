@@ -16,6 +16,7 @@
 
 package nie.translator.rtranslator.voice_translation._walkie_talkie_mode._walkie_talkie;
 
+import nie.translator.rtranslator.voice_translation.online.OnlineTranslation;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -146,9 +147,9 @@ public class WalkieTalkieService extends VoiceTranslationService {
                                         public void onDetectedText(final NeuralNetworkApiResult result) {
                                             // here the result returns with the same language as the text sent from the Fragment editText
                                             if (result.getLanguage().equalsLanguage(firstLanguage)) {
-                                                translator.translateQueued(result.getText(), firstLanguage, secondLanguage, TRANSLATOR_BEAM_SIZE, Global.RTranslatorMode.WALKIE_TALKIE_MODE, firstResultTranslateListener);
+                                                routeTranslation(result.getText(), firstLanguage, secondLanguage, firstResultTranslateListener);
                                             } else {
-                                                translator.translateQueued(result.getText(), secondLanguage, firstLanguage, TRANSLATOR_BEAM_SIZE, Global.RTranslatorMode.WALKIE_TALKIE_MODE, secondResultTranslateListener);
+                                                routeTranslation(result.getText(), secondLanguage, firstLanguage, secondResultTranslateListener);
                                             }
                                         }
 
@@ -527,9 +528,17 @@ public class WalkieTalkieService extends VoiceTranslationService {
         }
     }
 
+    private void routeTranslation(String text, CustomLocale from, CustomLocale to,
+                                  Translator.TranslateListener listener) {
+        Translator local = translator;
+        OnlineTranslation.WALKIE.translate(local, text, from, to, listener,
+                () -> local.translateQueued(text, from, to, TRANSLATOR_BEAM_SIZE,
+                        Global.RTranslatorMode.WALKIE_TALKIE_MODE, listener));
+    }
+
     private void translate(final String textToTranslate, final CustomLocale languageInput, final CustomLocale languageOutput, final Translator.TranslateListener responseListener){
         if(!isMetaText(textToTranslate) && translator != null && global.isTranslatorInitialized()) {
-            translator.translateQueued(textToTranslate, languageInput, languageOutput, WalkieTalkieService.TRANSLATOR_BEAM_SIZE, Global.RTranslatorMode.WALKIE_TALKIE_MODE, responseListener);
+            routeTranslation(textToTranslate, languageInput, languageOutput, responseListener);
         }else{
             Log.i("walkieTalkie", "skipped translation of: "+textToTranslate+" because it is meta text");
             //we restart the mic here
