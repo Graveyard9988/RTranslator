@@ -39,6 +39,7 @@ public class Audio extends Activity {
  }
  void runChecks() throws Exception {
    Context apk=createPackageContext("nie.translator.rtranslator",CONTEXT_INCLUDE_CODE|CONTEXT_IGNORE_SECURITY);
+   Capture.run(this,apk);
    ClassLoader loader=apk.getClassLoader();
    String root="nie.translator.rtranslator.voice_translation.online.";
    Class<?> api=loader.loadClass(root+"ChatTranslation");
