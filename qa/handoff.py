@@ -16,7 +16,7 @@ def screen(label, target):
         data = adb("exec-out", "cat", "/sdcard/probe.xml")
         root = ET.fromstring(data)
         nodes = list(root.iter("node"))
-        if any(target in n.get("text", "") for n in nodes):
+        if any(target.casefold() in n.get("text", "").casefold() for n in nodes):
             Path("evidence", label + ".xml").write_bytes(data)
             Path("evidence", label + ".png").write_bytes(adb("exec-out", "screencap", "-p"))
             return nodes
