@@ -45,11 +45,12 @@ final class Capture {
 
     private static void send(Activity host, android.os.Handler.Callback handler,
                              Class<?> service, String command) throws Exception {
-        Class<?> type = command.equals("START_MIC") ? service.getSuperclass() : service;
+        Class<?> type = (command.equals("START_MIC") || command.equals("STOP_MIC")) ? service.getSuperclass() : service;
         int code = field(type,command).getInt(null);
         FutureTask<Void> task = new FutureTask<>(() -> {
             android.os.Message msg = android.os.Message.obtain();
             msg.getData().putInt("command", code);
+            if (command.equals("STOP_MIC")) msg.getData().putBoolean("permanent",true);
             handler.handleMessage(msg);
             msg.recycle();
             return null;
@@ -65,8 +66,9 @@ final class Capture {
     }
 
     static void run(Activity host, Context apk) throws Exception {
-        exercise(host, apk, false);
-        exercise(host, apk, true);
+        exercise(host, apk, false, false);
+        exercise(host, apk, true, false);
+        exercise(host, apk, true, true);
     }
 
     // Use an emulator input only as a device identity. No physical SCO transport is involved.
@@ -92,9 +94,9 @@ final class Capture {
         event.get(5, TimeUnit.SECONDS);
     }
 
-    private static void exercise(Activity host, Context apk, boolean monitor) throws Exception {
+    private static void exercise(Activity host, Context apk, boolean monitor, boolean conversation) throws Exception {
         ClassLoader loader = apk.getClassLoader();
-        Class<?> service = loader.loadClass(VOICE + "_walkie_talkie_mode._walkie_talkie.WalkieTalkieService");
+        Class<?> service = loader.loadClass(VOICE + (conversation ? "_conversation_mode._conversation.ConversationService" : "_walkie_talkie_mode._walkie_talkie.WalkieTalkieService"));
         Class<?> base = service.getSuperclass();
         Class<?> rec = loader.loadClass(VOICE + "neural_networks.voice.Recorder");
         // Resolve our counter against the actual installed Recorder.Callback, never the build stub.
@@ -108,9 +110,22 @@ final class Capture {
             Method attach = android.content.ContextWrapper.class.getDeclaredMethod("attachBaseContext",Context.class);
             attach.setAccessible(true);
             attach.invoke(owner,host.getApplicationContext());
+            Object handler;
+            if (conversation) {
+                Method execute = base.getDeclaredMethod("executeCommand",int.class,android.os.Bundle.class);
+                execute.setAccessible(true);
+                handler = (android.os.Handler.Callback) msg -> {
+                    try {
+                        return (boolean)execute.invoke(owner,msg.getData().getInt("command"),msg.getData());
+                    } catch (ReflectiveOperationException error) {
+                        throw new AssertionError(error);
+                    }
+                };
+            } else {
             Constructor<?> constructor = loader.loadClass(service.getName()+"$1").getDeclaredConstructor(service);
             constructor.setAccessible(true);
-            Object handler = constructor.newInstance(owner);
+            handler = constructor.newInstance(owner);
+            }
             Object recorder = rec.getConstructors()[0].newInstance(global,monitor,counter,null,vad(loader,apk));
             field(base,"mVoiceRecorder").set(owner, recorder);
             return new Object[]{owner,recorder,handler};
@@ -123,6 +138,22 @@ final class Capture {
             check((listener != null) == monitor, "unexpected route monitoring");
             AudioRecord mic = (AudioRecord)field(rec,"mAudioRecord").get(recorder);
             android.os.Handler.Callback handler = (android.os.Handler.Callback)objects[2];
+            if (conversation) {
+                for (int turn=0; turn<2; turn++) {
+                    send(host,handler,service,"START_MIC");
+                    routeChange(host,rec,recorder,listener,false);
+                    Thread.sleep(200);
+                    check(mic.getRecordingState()==AudioRecord.RECORDSTATE_RECORDING,"conversation start");
+                    send(host,handler,service,"STOP_MIC");
+                    waitStopped(rec,recorder,mic);
+                    routeChange(host,rec,recorder,listener,false);
+                    service.getMethod("startVoiceRecorder").invoke(owner);
+                    waitStopped(rec,recorder,mic);
+                    check(field(base,"isMicMute").getBoolean(owner),"conversation mute lost");
+                }
+                Log.i("VoiceCheck","Conversation mute survived input changes and automatic restart; explicit restart OK");
+                return;
+            }
             String[] modes = {"FIRST_LANGUAGE","SECOND_LANGUAGE","AUTO_LANGUAGE"};
             String[] flags = {"manualRecognizingFirstLanguage","manualRecognizingSecondLanguage","manualRecognizingAutoLanguage"};
             Field deliveries = callback.getField("delivered");
