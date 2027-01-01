@@ -12,3 +12,5 @@ for n in {1..70}; do
 done
 cat evidence/translation.txt
 grep -q 'VoiceCheck: PASS' evidence/translation.txt
+
+python3 qa/handoff.py

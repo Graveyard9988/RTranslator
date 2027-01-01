@@ -1,4 +1,4 @@
-name: Check offline defaults and simulated online translation in APK
+name: Test packaged handoff dialogs, cancellation and return on Android 15
 on:
   push:
     branches: [qa/emulator-languages]
