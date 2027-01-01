@@ -1,0 +1,3 @@
+<resources>
+    <string name="google_translate_hint">暂停麦克风并取消待处理的在线翻译？在 Google 翻译中点按“实时翻译”并选择两种语言。不会传输音频或文字。</string>
+</resources>

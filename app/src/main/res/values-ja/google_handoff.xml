@@ -1,0 +1,3 @@
+<resources>
+    <string name="google_translate_hint">マイクを停止し、保留中のオンライン翻訳をキャンセルしますか？ Google 翻訳で「リアルタイム翻訳」をタップし、両方の言語を選んでください。音声やテキストは転送されません。</string>
+</resources>

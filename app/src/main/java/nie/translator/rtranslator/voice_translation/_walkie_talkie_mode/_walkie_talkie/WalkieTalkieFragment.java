@@ -980,5 +980,19 @@ public class WalkieTalkieFragment extends VoiceTranslationFragment {
     public void onCreateOptionsMenu(android.view.Menu menu, android.view.MenuInflater inflater) {
         super.onCreateOptionsMenu(menu, inflater);
         OnlineTranslation.WALKIE.menu(this, menu);
+        menu.add(R.string.google_translate_action).setOnMenuItemClickListener(item -> {
+            nie.translator.rtranslator.voice_translation.online.GoogleTranslateHandoff.confirm(
+                    requireActivity(), () -> {
+                        if (!isAdded() || getView() == null) return;
+                        OnlineTranslation.WALKIE.leaveForExternalApp(this);
+                        if (isMicAutomatic) {
+                            stopMicrophone(true);
+                        } else {
+                            // Both manual buttons use the same recorder.
+                            walkieTalkieServiceCommunicator.stopRecognizingFirstLanguage();
+                        }
+                    });
+            return true;
+        });
     }
 }

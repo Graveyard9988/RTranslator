@@ -1,0 +1,4 @@
+<resources>
+    <string name="google_translate_action" translatable="false">Google Translate ↗</string>
+    <string name="google_translate_hint">Pause the mic and cancel pending online translations? In Google Translate, tap Live Translate and select both languages. No audio or text is transferred.</string>
+</resources>
