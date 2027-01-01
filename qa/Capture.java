@@ -4,6 +4,9 @@ import android.app.Activity;
 import android.app.Instrumentation;
 import android.content.Context;
 import android.media.AudioRecord;
+import android.media.AudioDeviceCallback;
+import android.media.AudioDeviceInfo;
+import android.media.AudioManager;
 import android.util.Log;
 import java.lang.reflect.*;
 import java.util.concurrent.*;
@@ -62,6 +65,34 @@ final class Capture {
     }
 
     static void run(Activity host, Context apk) throws Exception {
+        exercise(host, apk, false);
+        exercise(host, apk, true);
+    }
+
+    // Use an emulator input only as a device identity. No physical SCO transport is involved.
+    private static void routeChange(Activity host, Class<?> rec, Object recorder,
+                                    AudioDeviceCallback listener, boolean released) throws Exception {
+        FutureTask<Void> event = new FutureTask<>(() -> {
+            AudioManager audio = host.getSystemService(AudioManager.class);
+            AudioDeviceInfo[] inputs = audio.getDevices(AudioManager.GET_DEVICES_INPUTS);
+            check(inputs.length > 0, "missing emulator input");
+            Field route = field(rec, "connectedBleHeadset");
+            if (!released) {
+                route.set(recorder, inputs[0]);
+                listener.onAudioDevicesRemoved(audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS));
+                check(route.get(recorder) == inputs[0], "unrelated removal cleared route");
+            }
+            listener.onAudioDevicesRemoved(inputs);
+            listener.onAudioDevicesRemoved(inputs);
+            listener.onAudioDevicesAdded(inputs);
+            check(!(boolean)rec.getMethod("isOnHeadsetSco").invoke(recorder), "phantom headset");
+            return null;
+        });
+        host.runOnUiThread(event);
+        event.get(5, TimeUnit.SECONDS);
+    }
+
+    private static void exercise(Activity host, Context apk, boolean monitor) throws Exception {
         ClassLoader loader = apk.getClassLoader();
         Class<?> service = loader.loadClass(VOICE + "_walkie_talkie_mode._walkie_talkie.WalkieTalkieService");
         Class<?> base = service.getSuperclass();
@@ -80,14 +111,16 @@ final class Capture {
             Constructor<?> constructor = loader.loadClass(service.getName()+"$1").getDeclaredConstructor(service);
             constructor.setAccessible(true);
             Object handler = constructor.newInstance(owner);
-            Object recorder = rec.getConstructors()[0].newInstance(global,false,counter,null,vad(loader,apk));
+            Object recorder = rec.getConstructors()[0].newInstance(global,monitor,counter,null,vad(loader,apk));
             field(base,"mVoiceRecorder").set(owner, recorder);
             return new Object[]{owner,recorder,handler};
         });
         host.runOnUiThread(create);
         Object[] objects = create.get(25, TimeUnit.SECONDS);
         Object owner = objects[0], recorder = objects[1];
+        AudioDeviceCallback listener = (AudioDeviceCallback)field(rec,"audioDeviceCallback").get(recorder);
         try {
+            check((listener != null) == monitor, "unexpected route monitoring");
             AudioRecord mic = (AudioRecord)field(rec,"mAudioRecord").get(recorder);
             android.os.Handler.Callback handler = (android.os.Handler.Callback)objects[2];
             String[] modes = {"FIRST_LANGUAGE","SECOND_LANGUAGE","AUTO_LANGUAGE"};
@@ -106,6 +139,7 @@ final class Capture {
                     send(host,handler,service,start);
                     for (int j=0; j<80 && manual && !(boolean)rec.getMethod("isRecording").invoke(recorder); j++)
                         Thread.sleep(25);
+                    if (monitor) routeChange(host,rec,recorder,listener,false);
                     Thread.sleep(200);
                     check(mic.getRecordingState()==AudioRecord.RECORDSTATE_RECORDING,"start failed "+start);
                     check(!field(service,"externalPause").getBoolean(owner),"still paused");
@@ -127,13 +161,23 @@ final class Capture {
                         waitStopped(rec,recorder,mic);
                         check(deliveries.getInt(counter)==before,"delivered unfinished audio");
                     }
+                    if (monitor) {
+                        routeChange(host,rec,recorder,listener,false);
+                        waitStopped(rec,recorder,mic);
+                        check(field(service,"externalPause").getBoolean(owner),"lost external pause");
+                    }
                     check(field(base,"isMicMute").getBoolean(owner),"not muted");
                     for(String f : flags) check(!field(base,f).getBoolean(owner),"stale mode");
                 }
-                Log.i("VoiceCheck","One-command restart checked: "+start+" fresh="+(deliveries.getInt(counter)-before));
+                Log.i("VoiceCheck","One-command restart checked: "+start+" monitor="+monitor+" fresh="+(deliveries.getInt(counter)-before));
             }
         } finally {
             rec.getMethod("destroy").invoke(recorder);
+        }
+        if (monitor) {
+            routeChange(host,rec,recorder,listener,true);
+            check(field(rec,"mThread").get(recorder)==null,"late restart after destroy");
+            Log.i("VoiceCheck","Route callbacks checked through release");
         }
     }
 }
