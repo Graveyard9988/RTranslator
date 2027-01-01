@@ -1,4 +1,4 @@
-name: Check Android audio capture and APK speech playback
+name: Check offline defaults and simulated online translation in APK
 on:
   push:
     branches: [qa/emulator-languages]
@@ -17,7 +17,7 @@ jobs:
         with:
           name: combined-debug
           path: apk
-          run-id: 53117632914
+          run-id: 53163628006
           github-token: ${{ github.token }}
       - name: Compile independent resource probe
         run: |
@@ -25,18 +25,6 @@ jobs:
           export PATH="$ANDROID_HOME/build-tools/35.0.0:$PATH"
           platform="$ANDROID_HOME/platforms/android-35/android.jar"
           mkdir classes fixtures
-          sudo apt-get update -qq
-          sudo apt-get install -y espeak-ng
-          espeak-ng -v fa -w fixtures/fa.wav 'سلام، حال شما چطور است؟'
-          espeak-ng -v en-gb -w fixtures/en.wav 'Hello, how are you?'
-          espeak-ng -v fr -w fixtures/fr.wav 'Je voudrais un billet pour demain matin.'
-          espeak-ng -v de -w fixtures/de.wav 'Wo kann ich die Fahrkarte kaufen?'
-          espeak-ng -v it -w fixtures/it.wav 'A che ora arriva il prossimo treno?'
-          espeak-ng -v es -w fixtures/es.wav 'Quisiera pedir una taza de café por favor.'
-          espeak-ng -v tr -w fixtures/tr.wav 'Yarın sabah istasyona gitmek istiyorum.'
-          espeak-ng -v nl -w fixtures/nl.wav 'Ik wil graag weten hoe laat de trein vertrekt.'
-          espeak-ng -v sv -w fixtures/sv.wav 'Kan du visa mig vägen till stationen?'
-          espeak-ng -v pt -w fixtures/pt.wav 'Preciso de uma passagem de volta para casa.'
           javac -source 8 -target 8 -cp "$platform" -d classes qa/*.java
           d8 --lib "$platform" --min-api 28 classes/org/example/localecheck/*.class
           aapt2 link -A fixtures -I "$platform" --manifest qa/AndroidManifest.xml -o unsigned.apk
