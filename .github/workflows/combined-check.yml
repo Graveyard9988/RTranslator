@@ -17,7 +17,7 @@ jobs:
         run: |
           git config user.name "Integration check"
           git config user.email "check@example.invalid"
-          for commit in 7424d4938aaad98b45b400cf334bb4aa21311b12 5d987f8c27ed658907153d94ebd6681ad64db2b9 c8a77a61ee79ba2477a06ca0a23e8f3402dd3ba5 41bd770403efc506df393d40128c4d93413759fc 32d2cec115efad4a3d06d2bb31b3fd50b88bfff8; do
+          for commit in 7424d4938aaad98b45b400cf334bb4aa21311b12 5d987f8c27ed658907153d94ebd6681ad64db2b9 c8a77a61ee79ba2477a06ca0a23e8f3402dd3ba5 76e75bc8698b43dd0b44e99ed101228c6c7370cc 32d2cec115efad4a3d06d2bb31b3fd50b88bfff8; do
             git merge --no-edit "$commit"
           done
           git submodule update --init --recursive --jobs 3
