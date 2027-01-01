@@ -64,6 +64,9 @@ public class WalkieTalkieService extends VoiceTranslationService {
     public static final int STOP_RECOGNIZING_SECOND_LANGUAGE = 31;
     public static final int START_RECOGNIZING_AUTO_LANGUAGE = 32;
     public static final int STOP_RECOGNIZING_AUTO_LANGUAGE = 33;
+    private static final int PAUSE_FOR_EXTERNAL_APP = 34;
+    private volatile boolean externalPause;
+
     // callbacks
     public static final int ON_FIRST_LANGUAGE = 22;
     public static final int ON_SECOND_LANGUAGE = 23;
@@ -81,6 +84,32 @@ public class WalkieTalkieService extends VoiceTranslationService {
     private Translator.TranslateListener secondResultTranslateListener;
 
 
+    // Unlike the user finishing an utterance, leaving for another app must not
+    // submit partial speech or let delayed TTS callbacks reopen the microphone.
+    private void pauseForExternalApp() {
+        externalPause = true;
+        isMicMute = true;
+        manualRecognizingFirstLanguage = false;
+        manualRecognizingSecondLanguage = false;
+        manualRecognizingAutoLanguage = false;
+        if (mVoiceRecorder != null) mVoiceRecorder.stop();
+        if (mainTTSHandler != null) mainTTSHandler.removeCallbacksAndMessages(null);
+        if (ttsEngine != null) ttsEngine.stop();
+        isMicActivated = true; // allow an explicit tap after returning
+    }
+
+    private void resumeForUserInput() {
+        if (externalPause) {
+            isMicMute = false;
+            externalPause = false;
+        }
+    }
+
+    @Override
+    public void startVoiceRecorder() {
+        if (!externalPause) super.startVoiceRecorder();
+    }
+
     @Override
     public void onCreate() {
         super.onCreate();
@@ -91,6 +120,13 @@ public class WalkieTalkieService extends VoiceTranslationService {
             public boolean handleMessage(@NonNull android.os.Message message) {
                 int command = message.getData().getInt("command", -1);
                 if (command != -1) {
+                    if (command == PAUSE_FOR_EXTERNAL_APP) {
+                        pauseForExternalApp();
+                        return true;
+                    }
+                    if (command == START_MIC || command == STOP_MANUAL_RECOGNITION) {
+                        resumeForUserInput();
+                    }
                     if (!WalkieTalkieService.super.executeCommand(command, message.getData())) {
                         switch (command) {
                             case START_SOUND: {
@@ -182,6 +218,7 @@ public class WalkieTalkieService extends VoiceTranslationService {
                                 break;
                             case START_RECOGNIZING_FIRST_LANGUAGE:
                                 if(!manualRecognizingSecondLanguage && !isMicAutomatic) {
+                                    resumeForUserInput();
                                     manualRecognizingFirstLanguage = true;
                                     if(mVoiceRecorder != null) {
                                         mVoiceRecorder.startRecording();
@@ -197,6 +234,7 @@ public class WalkieTalkieService extends VoiceTranslationService {
                                 break;
                             case START_RECOGNIZING_SECOND_LANGUAGE:
                                 if(!manualRecognizingFirstLanguage && !isMicAutomatic) {
+                                    resumeForUserInput();
                                     manualRecognizingSecondLanguage = true;
                                     if(mVoiceRecorder != null) {
                                         mVoiceRecorder.startRecording();
@@ -212,6 +250,7 @@ public class WalkieTalkieService extends VoiceTranslationService {
                                 break;
                             case START_RECOGNIZING_AUTO_LANGUAGE:
                                 if(!manualRecognizingAutoLanguage && !isMicAutomatic) {
+                                    resumeForUserInput();
                                     manualRecognizingAutoLanguage = true;
                                     if(mVoiceRecorder != null) {
                                         mVoiceRecorder.startRecording();
@@ -243,6 +282,7 @@ public class WalkieTalkieService extends VoiceTranslationService {
 
             @Override
             public void onVoice(@NonNull float[] data, int size) {
+                if (externalPause) return;
                 super.onVoice(data,size);
                 if(speechRecognizer != null && global.isSpeechRecognizerInitialized()) {
                     if (manualRecognizingFirstLanguage) {
@@ -273,7 +313,7 @@ public class WalkieTalkieService extends VoiceTranslationService {
                 mainTTSHandler.postDelayed(new Runnable() {
                     @Override
                     public void run() {
-                        if(ttsEngine != null) ttsEngine.resume();
+                        if (!externalPause && ttsEngine != null) ttsEngine.resume();
                     }
                 }, TIME_BEFORE_REACTIVATING_TTS_AFTER_VOICE_END);
             }
@@ -288,6 +328,7 @@ public class WalkieTalkieService extends VoiceTranslationService {
         speechRecognizerCallback = new RecognizerMultiListener() {
             @Override
             public void onSpeechRecognizedResult(String text1, CustomLocale language1, double confidenceScore1, String text2, CustomLocale language2, double confidenceScore2) {
+                if (externalPause) return;
                 NeuralNetworkApiResult firstResult = new NeuralNetworkApiResult(text1, confidenceScore1, true);
                 NeuralNetworkApiResult secondResult = new NeuralNetworkApiResult(text2, confidenceScore2, true);
                 compareResults(firstResult, secondResult);
@@ -305,6 +346,7 @@ public class WalkieTalkieService extends VoiceTranslationService {
         speechRecognizerSingleCallback = new RecognizerListener() {
             @Override
             public void onSpeechRecognizedResult(String text, CustomLocale language, double confidenceScore, boolean isFinal) {
+                if (externalPause) return;
                 if(manualRecognizingFirstLanguage){
                     translate(text, firstLanguage, secondLanguage, firstResultTranslateListener);
                 } else if (manualRecognizingSecondLanguage) {
@@ -328,7 +370,7 @@ public class WalkieTalkieService extends VoiceTranslationService {
                     @Override
                     public void onSuccess(ArrayList<CustomLocale> ttsLanguages) {
                         GuiMessage message = new GuiMessage(new Message(textToTranslate, WalkieTalkieService.this, translatedText), inputLanguage, outputLanguage, resultID, true, isFinal);
-                        if(isFinal && CustomLocale.containsLanguage(ttsLanguages, outputLanguage) && !isAudioMute) { // check if the text can be spoken
+                        if(!externalPause && isFinal && CustomLocale.containsLanguage(ttsLanguages, outputLanguage) && !isAudioMute) { // check if the text can be spoken
                             speak(message, outputLanguage);
                         }
                         WalkieTalkieService.super.notifyMessage(message);
@@ -371,7 +413,7 @@ public class WalkieTalkieService extends VoiceTranslationService {
                     @Override
                     public void onSuccess(ArrayList<CustomLocale> ttsLanguages) {
                         GuiMessage message = new GuiMessage(new Message(textToTranslate, WalkieTalkieService.this, translatedText), inputLanguage, outputLanguage, resultID, false, isFinal);
-                        if(isFinal && CustomLocale.containsLanguage(ttsLanguages, outputLanguage) && !isAudioMute) { // check if the text can be spoken
+                        if(!externalPause && isFinal && CustomLocale.containsLanguage(ttsLanguages, outputLanguage) && !isAudioMute) { // check if the text can be spoken
                             speak(message, outputLanguage);
                         }
                         WalkieTalkieService.super.notifyMessage(message);
@@ -530,6 +572,7 @@ public class WalkieTalkieService extends VoiceTranslationService {
 
     private void routeTranslation(String text, CustomLocale from, CustomLocale to,
                                   Translator.TranslateListener listener) {
+        if (externalPause) return;
         Translator local = translator;
         OnlineTranslation.WALKIE.translate(local, text, from, to, listener,
                 () -> local.translateQueued(text, from, to, TRANSLATOR_BEAM_SIZE,
@@ -619,6 +662,12 @@ public class WalkieTalkieService extends VoiceTranslationService {
             Bundle bundle = new Bundle();
             bundle.putInt("command", WalkieTalkieService.CHANGE_SECOND_LANGUAGE);
             bundle.putSerializable("language", language);
+            super.sendToService(bundle);
+        }
+
+        public void pauseForExternalApp() {
+            Bundle bundle = new Bundle();
+            bundle.putInt("command", PAUSE_FOR_EXTERNAL_APP);
             super.sendToService(bundle);
         }
 

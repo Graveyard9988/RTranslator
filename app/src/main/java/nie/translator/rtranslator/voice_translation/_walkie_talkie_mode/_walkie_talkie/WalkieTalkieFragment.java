@@ -985,12 +985,8 @@ public class WalkieTalkieFragment extends VoiceTranslationFragment {
                     requireActivity(), () -> {
                         if (!isAdded() || getView() == null) return;
                         OnlineTranslation.WALKIE.leaveForExternalApp(this);
-                        if (isMicAutomatic) {
-                            stopMicrophone(true);
-                        } else {
-                            // Both manual buttons use the same recorder.
-                            walkieTalkieServiceCommunicator.stopRecognizingFirstLanguage();
-                        }
+                        microphone.setMute(true);
+                        walkieTalkieServiceCommunicator.pauseForExternalApp();
                     });
             return true;
         });
